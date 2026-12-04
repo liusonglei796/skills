@@ -52,14 +52,22 @@ Curated AI agent skills for [Antigravity](https://github.com), Claude Code, and 
   * Seam placement and adapter design.
 
 ### 6. `docx` (Word Document Creation, Editing & Analysis)
-* **Source**: Anthropic Official Agent Skills (`anthropics/skills`) with Custom Template Guidelines.
+* **Source**: Anthropic Official Agent Skills (`anthropics/skills`) refactored with `writing-for-agents` progressive disclosure and Custom Academic Template Guidelines.
 * **Location**: [`skills/docx`](./skills/docx)
 * **Key Principles**:
-  * **Template-First Modification**: Strict adherence to modifying existing templates in-place, preserving page margins, running headers/footers, styles, and section breaks. In-place substitution of placeholders.
-  * **Lossless XML Editing**: Modifies `word/document.xml` directly to maintain full fidelity of styles, headers/footers, and page layouts.
-  * **Run Coalescing**: Uses `merge_runs.py` to merge fragmented adjacent text runs so search-and-replace never misses matches.
-  * **Track Changes & Comments**: Native redlining and comment insertion with multi-file XML relationship synchronization.
-  * **Schema Validation**: Automated XSD validation against ECMA/ISO Office Open XML standards with auto-repair.
+  * **Progressive Disclosure**: Lean top-level `SKILL.md` router for create/read/edit flows; branch-specific playbooks live in [`references/academic-template.md`](./skills/docx/references/academic-template.md) (Chinese coursework/lab report templates) and [`references/redlining-and-comments.md`](./skills/docx/references/redlining-and-comments.md) (tracked changes & comments).
+  * **Lossless XML Editing & Run Coalescing**: Modifies `word/document.xml` in-place after `merge_runs.py` to preserve styles, headers/footers, and page layouts.
+  * **3-Tier Template Resolution**: Explicit in-doc/comment rules → DOM `<w:pPr>`/`<w:rPr>` style cloning (zero format pollution) → academic defaults.
+  * **Schema & Visual Validation**: Automated OOXML XSD validation (`validate.py`) plus rendered page visual verification.
+
+### 7. `writing-for-agents` (Authoring & Auditing Agent Skills & Docs)
+* **Source**: [Matt Pocock](https://github.com/mattpocock/skills) (`skills/productivity/writing-for-agents`).
+* **Location**: [`skills/writing-for-agents`](./skills/writing-for-agents)
+* **Key Principles**:
+  * **Context Pointers & Two Loads**: Prunes always-loaded descriptions (context load) while balancing human cognitive load.
+  * **Information Hierarchy & Progressive Disclosure**: Keeps universal steps inline and discloses branch-specific reference behind crisp pointers.
+  * **Leading Words & Positive Steering**: Replaces negation-heavy prohibitions and verbose restatements with compact, behavior-anchoring terms.
+  * **Pruning & Skill Mechanics**: Removes no-ops, duplication, and stale environment caches; includes [`SKILL-MECHANICS.md`](./skills/writing-for-agents/SKILL-MECHANICS.md) for invocation choice and router skills.
 
 ---
 
