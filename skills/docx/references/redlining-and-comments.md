@@ -9,7 +9,7 @@ Reference for redlining and annotating existing `.docx` files. Combine with the 
 - Wrap inserted or deleted runs in `<w:ins>` / `<w:del>` with `w:id`, `w:author`, and `w:date` attributes.
 - Inside `<w:del>`, use `<w:delText>` instead of `<w:t>`.
 - **Deleting a paragraph outright**: mark the paragraph mark deleted (`<w:pPr><w:rPr><w:del w:id=".." w:author=".." w:date=".."/></w:rPr></w:pPr>`, which merges it into the next paragraph) **and** wrap every run in `<w:del>`. Schema order matters: `<w:del/>` must precede all other `<w:rPr>` children.
-- **Validation**: pass `--author "<name>"` alongside `--original` to catch accidental untracked edits (which are invisible in the accepted view):
+- **Validation**: pass `--author "<name>"` alongside `--original` to catch accidental untracked edits in `word/document.xml` (headers, footers, and footnotes are separate parts and are not checked by `RedliningValidator`):
   ```bash
   python scripts/office/validate.py out.docx --original doc.docx --author "<the name you redlined under>"
   ```
