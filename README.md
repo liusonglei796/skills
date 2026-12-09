@@ -51,16 +51,7 @@ Curated AI agent skills for [Antigravity](https://github.com), Claude Code, and 
   * Defines the shared vocabulary for deep modules (large capability behind small interface).
   * Seam placement and adapter design.
 
-### 6. `docx` (Word Document Editing & Analysis)
-* **Source**: Anthropic Official Agent Skills (`anthropics/skills`) refactored with `writing-for-agents` progressive disclosure and Custom Academic Template Guidelines.
-* **Location**: [`skills/docx`](./skills/docx)
-* **Key Principles**:
-  * **Progressive Disclosure**: Lean top-level `SKILL.md` router for read/edit flows; branch-specific playbooks live in [`references/academic-template.md`](./skills/docx/references/academic-template.md) (Chinese coursework/lab report templates), [`references/terminal-capture.md`](./skills/docx/references/terminal-capture.md) (cross-platform native terminal screenshots), [`references/toc-refresh.md`](./skills/docx/references/toc-refresh.md) (TOC snapshot restoration & Windows PowerShell encoding), and [`references/redlining-and-comments.md`](./skills/docx/references/redlining-and-comments.md) (tracked changes & comments).
-  * **Lossless XML Editing & Run Coalescing**: Edits unpacked OOXML parts in-place after `merge_runs.py` to preserve styles, headers/footers, and page layouts.
-  * **3-Tier Template Resolution**: Explicit in-doc/comment rules → DOM `<w:pPr>`/`<w:rPr>` style cloning (zero format pollution) → academic defaults.
-  * **Schema & Visual Validation**: Automated OOXML XSD validation (`validate.py`) plus PNG rendered page visual verification.
-
-### 7. `writing-for-agents` (Authoring & Auditing Agent Skills & Docs)
+### 6. `writing-for-agents` (Authoring & Auditing Agent Skills & Docs)
 * **Source**: [Matt Pocock](https://github.com/mattpocock/skills) (`skills/productivity/writing-for-agents`).
 * **Location**: [`skills/writing-for-agents`](./skills/writing-for-agents)
 * **Key Principles**:
